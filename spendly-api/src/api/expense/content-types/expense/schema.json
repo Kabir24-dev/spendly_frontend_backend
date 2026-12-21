@@ -1,0 +1,54 @@
+{
+  "kind": "collectionType",
+  "collectionName": "expenses",
+  "info": {
+    "singularName": "expense",
+    "pluralName": "expenses",
+    "displayName": "Expense"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 40,
+      "required": true
+    },
+    "amount": {
+      "type": "decimal",
+      "required": true,
+      "min": 0.01
+    },
+    "category": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "food",
+        "transport",
+        "shopping",
+        "bills",
+        "health",
+        "fun",
+        "education",
+        "other"
+      ]
+    },
+    "date": {
+      "type": "datetime",
+      "required": true
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "owner": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "expenses"
+    }
+  }
+}

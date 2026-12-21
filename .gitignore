@@ -1,0 +1,13 @@
+@"
+node_modules/
+.expo/
+.env
+.env.*
+!.env.example
+dist/
+build/
+.tmp/
+.cache/
+.DS_Store
+Thumbs.db
+"@ | Out-File -FilePath .gitignore -Encoding utf8
